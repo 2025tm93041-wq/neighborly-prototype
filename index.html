@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>neighborly-prototype</title>
+  <link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap" rel="stylesheet">
+  <style>
+    :root,[data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --space-3:.75rem; --space-4:1rem; --space-6:1.5rem; --space-8:2rem;
+      --color-bg:#f7f6f2; --color-surface:#ffffff; --color-surface-2:#eef3ef; --color-border:#d4dcd3;
+      --color-text:#22261f; --color-text-muted:#667064; --color-primary:#2f7d4a; --color-primary-hover:#235f38;
+      --color-accent:#dcebdd; --shadow-md:0 12px 32px rgba(34,38,31,.08); --font-body:'General Sans',sans-serif;
+    }
+    [data-theme="dark"] { --color-bg:#151815; --color-surface:#1c211d; --color-surface-2:#243026; --color-border:#39433a; --color-text:#eef3ee; --color-text-muted:#b2beb2; --color-primary:#6cb184; --color-primary-hover:#4f9868; --color-accent:#29382d; --shadow-md:0 12px 32px rgba(0,0,0,.35); }
+    *{box-sizing:border-box;margin:0;padding:0} body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);font-size:var(--text-base);line-height:1.5;min-height:100vh}
+    button{font:inherit;border:none;cursor:pointer} .app{max-width:1280px;margin:0 auto;padding:1.5rem}
+    .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem}.brand{display:flex;align-items:center;gap:.75rem;font-weight:700}
+    .theme-toggle{width:44px;height:44px;border-radius:9999px;background:var(--color-surface);border:1px solid var(--color-border)}
+    .layout{display:grid;grid-template-columns:280px 1fr;gap:1.5rem}.rail,.phone,.panel{background:var(--color-surface);border:1px solid var(--color-border);border-radius:1.25rem;box-shadow:var(--shadow-md)}
+    .rail{padding:1rem;display:flex;flex-direction:column;gap:.65rem;height:fit-content;position:sticky;top:1rem}.rail button{padding:.95rem 1rem;text-align:left;border-radius:.85rem;background:transparent;color:var(--color-text)}
+    .rail button.active,.rail button:hover{background:var(--color-surface-2)}.viewer{display:grid;grid-template-columns:390px 1fr;gap:1.5rem;align-items:start}.phone{padding:1rem;min-height:780px}.status{font-size:var(--text-xs);color:var(--color-text-muted);margin-bottom:1rem}
+    .screen{display:none;flex-direction:column;gap:1rem}.screen.active{display:flex}.hero{padding:1rem;border-radius:1rem;background:linear-gradient(135deg,var(--color-primary),var(--color-primary-hover));color:white}
+    .card{background:var(--color-surface-2);border:1px solid var(--color-border);border-radius:1rem;padding:1rem}.chip{display:inline-flex;align-items:center;padding:.35rem .75rem;border-radius:9999px;background:var(--color-accent);color:var(--color-primary);font-size:var(--text-xs);font-weight:600}
+    .btn{padding:.9rem 1rem;border-radius:.9rem;font-weight:600}.btn-primary{background:var(--color-primary);color:#fff}.btn-secondary{background:var(--color-surface);color:var(--color-text);border:1px solid var(--color-border)}
+    .field{display:flex;flex-direction:column;gap:.4rem}.field input,.field select{padding:.85rem 1rem;border-radius:.8rem;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text)}
+    .actions{display:flex;gap:.75rem;flex-wrap:wrap}.item,.row{display:flex;justify-content:space-between;gap:.75rem;align-items:center;padding:.9rem 0;border-bottom:1px solid var(--color-border)}.item:last-child,.row:last-child{border-bottom:none}
+    .muted{color:var(--color-text-muted)} .title{font-size:var(--text-xl);line-height:1.1}.note{font-size:var(--text-sm)}
+    .tag{display:inline-block;padding:.3rem .65rem;border-radius:9999px;background:rgba(47,125,74,.12);color:var(--color-primary);font-size:var(--text-xs);font-weight:700}
+    .logo{width:36px;height:36px;color:var(--color-primary)}
+    @media (max-width:980px){.layout,.viewer{grid-template-columns:1fr}.rail{position:static;display:grid;grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:560px){.app{padding:1rem}.rail{grid-template-columns:1fr}.phone{min-height:auto}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <div class="topbar">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 48 48" fill="none" aria-label="Neighborly logo"><path d="M8 24c0-8.837 7.163-16 16-16 4.79 0 9.089 2.105 12.021 5.438" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="M12 28l12-10 12 10v12a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V28Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 42V30" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+      <div><div>Neighborly</div><div class="muted" style="font-size:var(--text-xs)">Clickable prototype for draft submission</div></div>
+    </div>
+    <button class="theme-toggle" data-theme-toggle aria-label="Switch theme">☾</button>
+  </div>
+
+  <div class="layout">
+    <nav class="rail" aria-label="Prototype screens">
+      <button class="active" data-target="welcome">1. Welcome</button>
+      <button data-target="browse">2. Browse tools</button>
+      <button data-target="details">3. Tool details</button>
+      <button data-target="requests">4. My requests</button>
+      <button data-target="mytools">5. My tools</button>
+      <button data-target="moderator">6. Moderator</button>
+    </nav>
+
+    <div class="viewer">
+      <section class="phone">
+        <div class="status">Prototype view · switch screens from the left panel</div>
+
+        <div class="screen active" id="welcome">
+          <div class="hero">
+            <div class="chip" style="background:rgba(255,255,255,.16);color:#fff">Hyper-local sharing</div>
+            <h1 class="title" style="margin-top:.75rem">Borrow tools from neighbors, not stores.</h1>
+            <p style="margin-top:.75rem;max-width:28ch">Find nearby household tools, request them for a short period, and return them with clear tracking.</p>
+          </div>
+          <div class="card">
+            <div class="field"><label>Locality</label><select><option>Velachery, Chennai</option><option>Adyar, Chennai</option></select></div>
+            <div class="field" style="margin-top:1rem"><label>Email</label><input value="priya@neighborly.app" /></div>
+            <div class="actions" style="margin-top:1rem"><button class="btn btn-primary" data-go="browse">Enter community</button><button class="btn btn-secondary">View demo</button></div>
+          </div>
+        </div>
+
+        <div class="screen" id="browse">
+          <div><div class="chip">Nearby tools</div><h2 style="margin-top:.6rem">Available in your area</h2><p class="muted note">Search by tool type, condition, or availability.</p></div>
+          <div class="card">
+            <div class="item"><div><strong>Electric Drill</strong><div class="muted note">500 m away · Good condition</div></div><span>Available</span></div>
+            <div class="item"><div><strong>Folding Ladder</strong><div class="muted note">900 m away · Very good condition</div></div><span>Available</span></div>
+            <div class="item"><div><strong>Garden Shears</strong><div class="muted note">1.1 km away · Fair condition</div></div><span>Tomorrow</span></div>
+            <div class="actions" style="margin-top:1rem"><button class="btn btn-primary" data-go="details">Open sample listing</button></div>
+          </div>
+        </div>
+
+        <div class="screen" id="details">
+          <div><div class="chip">Tool listing</div><h2 style="margin-top:.6rem">Electric Drill</h2><p class="muted note">Owned by Suresh · Velachery block B</p></div>
+          <div class="card">
+            <div class="row"><span>Condition</span><strong>Good</strong></div>
+            <div class="row"><span>Category</span><strong>Repair tools</strong></div>
+            <div class="row"><span>Borrow period</span><strong>1-2 days</strong></div>
+            <div class="row"><span>Terms</span><strong>Return cleaned</strong></div>
+            <div class="field" style="margin-top:1rem"><label>Select duration</label><select><option>Tomorrow only</option><option>2 days</option></select></div>
+            <div class="actions" style="margin-top:1rem"><button class="btn btn-primary" data-go="requests">Send borrow request</button></div>
+          </div>
+        </div>
+
+        <div class="screen" id="requests">
+          <div><div class="chip">My requests</div><h2 style="margin-top:.6rem">Track borrowed items</h2></div>
+          <div class="card">
+            <div class="item"><div><strong>Electric Drill</strong><div class="muted note">Requested from Suresh</div></div><span class="tag">Pending</span></div>
+            <div class="item"><div><strong>Folding Ladder</strong><div class="muted note">Pickup today 7 PM</div></div><span class="tag">Approved</span></div>
+          </div>
+        </div>
+
+        <div class="screen" id="mytools">
+          <div><div class="chip">My tools</div><h2 style="margin-top:.6rem">Lender view</h2></div>
+          <div class="card">
+            <div class="item"><div><strong>Electric Drill</strong><div class="muted note">1 active request</div></div><span class="tag">Review</span></div>
+            <div class="item"><div><strong>Garden Hose</strong><div class="muted note">No current requests</div></div><span class="tag">Listed</span></div>
+            <div class="actions" style="margin-top:1rem"><button class="btn btn-secondary">Hide listing</button><button class="btn btn-primary">Approve request</button></div>
+          </div>
+        </div>
+
+        <div class="screen" id="moderator">
+          <div><div class="chip">Moderator</div><h2 style="margin-top:.6rem">Community review</h2></div>
+          <div class="card">
+            <div class="item"><div><strong>Reported listing</strong><div class="muted note">Power saw image mismatch</div></div><span class="tag">Open</span></div>
+            <div class="item"><div><strong>New user report</strong><div class="muted note">Profile verification pending</div></div><span class="tag">Pending</span></div>
+            <div class="actions" style="margin-top:1rem"><button class="btn btn-secondary">Remove listing</button><button class="btn btn-primary">Approve user</button></div>
+          </div>
+        </div>
+      </section>
+
+      <aside class="panel" style="padding:1.25rem">
+        <h2>Prototype notes</h2>
+        <p class="muted" style="margin:.5rem 0 1rem">This version is intentionally scoped for the draft submission. It demonstrates the core borrowing and lending workflow without adding payments or complex dispute handling.</p>
+        <div class="card">
+          <strong>Suggested prototype description</strong>
+          <p class="note" style="margin-top:.5rem">Neighborly is a mobile-first clickable prototype that demonstrates how residents in the same locality can discover tools, request to borrow them, and manage returns through a simple community workflow.</p>
+        </div>
+        <div class="card" style="margin-top:1rem">
+          <strong>Screen flow</strong>
+          <p class="note" style="margin-top:.5rem">Welcome → Browse tools → Tool details → My requests, with separate My Tools and Moderator views.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+<script>
+const buttons = document.querySelectorAll('[data-target]');
+const screens = document.querySelectorAll('.screen');
+function showScreen(id){screens.forEach(s=>s.classList.toggle('active',s.id===id));buttons.forEach(b=>b.classList.toggle('active',b.dataset.target===id));}
+buttons.forEach(btn=>btn.addEventListener('click',()=>showScreen(btn.dataset.target)));
+document.querySelectorAll('[data-go]').forEach(btn=>btn.addEventListener('click',()=>showScreen(btn.dataset.go)));
+(function(){const t=document.querySelector('[data-theme-toggle]'),r=document.documentElement;let d=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';r.setAttribute('data-theme',d);t.textContent=d==='dark'?'☀':'☾';t.addEventListener('click',()=>{d=d==='dark'?'light':'dark';r.setAttribute('data-theme',d);t.textContent=d==='dark'?'☀':'☾';});})();
+</script>
+</body>
+</html>
